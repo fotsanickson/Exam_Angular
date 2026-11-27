@@ -68,12 +68,6 @@ src
 
 **Couleurs globales.** Le design étant commun à tous les écrans, les couleurs sont déclarées une seule fois sous forme de variables CSS dans `styles.css`. Les composants les utilisent avec `var(...)`, et la police déclarée sur `body` est héritée partout.
 
-### Pourquoi éviter `??` et `?.`
-
-`params.get(...)` renvoie soit un texte, soit `null`. Au départ, j'écrivais `params.get('nom') ?? ''` pour remplacer `null` par un texte vide.
-
-J'ai préféré typer directement les signaux en `string | null`. On peut alors y mettre la valeur telle quelle (`this.nom.set(params.get('nom'))`), ce qui est plus simple à lire. Dans les templates, `@if` / `@else` remplace `?.` et `??`, ce qui reste dans la syntaxe vue en cours.
-
 ## Bonnes pratiques du cours appliquées
 
 - **Données privées dans le service :** le signal modifiable est privé et exposé aux composants en lecture seule avec `.asReadonly()`. Seules les méthodes du service le modifient (`booster`, `creer`, `finirCombat`).
