@@ -1,1 +1,27 @@
-<p>ajout works!</p>
+<h1>Ajouter un Kitsune</h1>
+
+<form [formRoot]="form">
+  <label for="nom">Nom</label>
+  <input id="nom" [formField]="form.nom" />
+  @if (form.nom().dirty() && form.nom().invalid()) {
+    <ul>
+      @for (error of form.nom().errors(); track error) {
+        <li>{{ error.message }}</li>
+      }
+    </ul>
+  }
+
+  <label for="description">Description</label>
+  <textarea id="description" [formField]="form.description"></textarea>
+
+  <label for="pv">PV</label>
+  <input id="pv" type="number" [formField]="form.pv" />
+
+  <label for="force">Force</label>
+  <input id="force" type="number" [formField]="form.force" />
+
+  <label for="vitesse">Vitesse</label>
+  <input id="vitesse" type="number" [formField]="form.vitesse" />
+
+  <button type="submit" [disabled]="form().invalid()">Créer</button>
+</form>

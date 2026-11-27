@@ -19,6 +19,32 @@ export class Kitsune {
         this.listeKitsunes.update(liste =>
         liste.map(k => k.nom === nom ? { ...k, boost: true } : k));
     }
+
+    existe(nom: string): boolean {
+        const nomRecherche = nom.trim().toLowerCase();
+
+        for (const kitsune of this.listeKitsunes()) {
+            if (kitsune.nom.toLowerCase() === nomRecherche) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    creer(nom: string, description: string, pv: number, force: number, vitesse: number): void {
+    const nouveau: kitsune = {
+        nom: nom.trim(),
+        description,
+        pv,
+        force,
+        vitesse,
+        enRepos: false,
+        victoires: 0,
+        boost: false,
+    };
+        this.listeKitsunes.update(liste => [...liste, nouveau]);
+    }
 }
 
 interface kitsune {

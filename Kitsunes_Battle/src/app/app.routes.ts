@@ -27,7 +27,7 @@ export const routes: Routes = [
     component: Introuvable 
     },
     { path: '**', 
-    redirectTo: '/liste',
+    redirectTo: '/introuvable',
     pathMatch:'full' 
     }
 ];
