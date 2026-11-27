@@ -1,0 +1,22 @@
+<h1>Liste des Kitsunes</h1>
+
+@for (k of kitsunes(); track k.nom) {
+  <div class="carte">
+    <h2>
+      <a routerLink="/kitsunes" [queryParams]="{ nom: k.nom }">{{ k.nom }}</a>
+    </h2>
+
+    @if (k.enRepos) {
+      <p>Au repos</p>
+    } @else {
+      <p>Disponible</p>
+    }
+
+    @if (k.boost) {
+      <p class="boost"> Boosté</p>
+    }
+  </div>
+}
+@empty {
+  <p>Aucun Kitsune pour le moment.</p>
+}

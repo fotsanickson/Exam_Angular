@@ -1,0 +1,17 @@
+@if (kitsune(); as k) {
+  <h1>{{ k.nom }}</h1>
+  <p>{{ k.description }}</p>
+  <p>PV : {{ k.pv }}</p>
+  <p>Force : {{ k.force }}</p>
+  <p>Vitesse : {{ k.vitesse }}</p>
+  <p>Au repos : {{ k.enRepos }}</p>
+  <p>Victoires : {{ k.victoires }}</p>
+  <p>Boost : {{ k.boost }}</p>
+
+  <button routerLink="/kitsunes"
+          [queryParams]="{ nom: k.nom, essai: echecs() + 1 }"
+          [disabled]="k.boost || echecs() >= 3">
+    Tenter un boost
+  </button>
+  <p>Échecs : {{ echecs() }} / 3</p>
+}
