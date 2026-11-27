@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  width: 90%;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  background: var(--couleur-case);
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+textarea {
+  padding: 0.5rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+textarea {
+  min-height: 5rem;
+}
+
+span {
+  color: var(--couleur-erreur);
+  font-size: 0.9rem;
+}
+
+button {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}

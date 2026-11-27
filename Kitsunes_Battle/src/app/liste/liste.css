@@ -1,0 +1,43 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 90%;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+h1 {
+  width: 100%;
+  text-align: center;
+}
+
+.carte {
+  flex: 0 1 12rem;
+  padding: 1rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  background: var(--couleur-case);
+  text-align: center;
+}
+
+.carte h2 {
+  margin: 0 0 0.5rem;
+}
+
+.carte a {
+  display: inline-block;
+  color: var(--couleur-texte);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.carte a:hover {
+  transform: scale(1.1);
+}
+
+.boost {
+  color: var(--couleur-exceptionnel);
+  font-weight: bold;
+}

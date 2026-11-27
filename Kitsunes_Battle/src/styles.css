@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --couleur-nav: rgb(43, 45, 66);
+  --couleur-lien: rgb(255, 255, 255);
+  --couleur-lien-actif: rgb(255, 159, 28);
+  --couleur-bouton: rgb(43, 45, 66);
+  --couleur-bouton-desactive: rgb(170, 170, 170);
+  --couleur-exceptionnel: rgb(255, 159, 28);
+  --couleur-case: rgb(248, 249, 250);
+  --couleur-bordure: rgb(221, 221, 221);
+  --couleur-texte: rgb(43, 45, 66);
+  --couleur-erreur: rgb(220, 20, 60);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--couleur-texte);
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.25rem;
+  background: var(--couleur-bouton);
+  color: var(--couleur-lien);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+button:disabled {
+  background: var(--couleur-bouton-desactive);
+  cursor: not-allowed;
+}

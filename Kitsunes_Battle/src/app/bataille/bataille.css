@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  width: 90%;
+  max-width: 50rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.arene {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+section {
+  flex: 1 1 15rem;
+  padding: 1rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  background: var(--couleur-case);
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+section button {
+  margin: 0.25rem;
+  padding: 0.5rem 1rem;
+}
+
+.combat {
+  margin-top: 1.5rem;
+  padding: 0.75rem 2rem;
+  background: var(--couleur-exceptionnel);
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.resultat {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--couleur-exceptionnel);
+}

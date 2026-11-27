@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  width: 90%;
+  max-width: 30rem;
+  margin: 3rem auto;
+  padding: 2rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 0.5rem;
+  background: var(--couleur-case);
+  text-align: center;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.25rem;
+  background: var(--couleur-bouton);
+  color: var(--couleur-lien);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+a:hover {
+  transform: scale(1.05);
+}

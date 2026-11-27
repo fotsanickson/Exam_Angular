@@ -13,7 +13,7 @@ export class Bataille implements OnInit {
   private router = inject(Router);
   private gestion = inject(Kitsune);
 
-  // Critère 1 : seuls les Kitsunes disponibles
+
   protected disponibles = computed(() =>
     this.gestion.kitsunes().filter(k => !k.enRepos)
   );
@@ -48,12 +48,11 @@ export class Bataille implements OnInit {
     const gagnant = this.gestion.combattre(a, b);
     const perdant = gagnant === a ? b : a;
 
-    // Critère 6 : résultat après 3 secondes
     setTimeout(() => {
       this.resultat.set(`${gagnant.nom} remporte le combat contre ${perdant.nom} !`);
       this.gestion.finirCombat(gagnant.nom, perdant.nom);
       this.enCours.set(false);
-      this.router.navigate(['/bataille']); // désélection des 2 participants
+      this.router.navigate(['/bataille']);
     }, 3000);
   }
 }
