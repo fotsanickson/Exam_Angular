@@ -13,7 +13,7 @@ export class Ajout {
   private gestion = inject(Kitsune);
   private router = inject(Router);
 
-  private valeursInitiales = { nom: '', description: '', pv: 100, force: 10, vitesse: 10 };
+  private valeursInitiales = { nom: '', description: '', pv: 0, force: 0, vitesse: 0 };
 
   protected model = signal({ ...this.valeursInitiales });
 
@@ -22,9 +22,9 @@ export class Ajout {
     (schema) => {
       required(schema.nom, { message: 'Le nom est obligatoire' });
       required(schema.description, { message: 'La description est obligatoire' });
-      min(schema.pv, 1);
-      min(schema.force, 1);
-      min(schema.vitesse, 1);
+      min(schema.pv, 1, { message: 'Les PV doivent être au minimum de 1' });
+      min(schema.force, 1, { message: 'La force doit être au minimum de 1' });
+      min(schema.vitesse, 1, { message: 'La vitesse doit être au minimum de 1' });
 
 
       validate(schema.nom, ({ value }) =>

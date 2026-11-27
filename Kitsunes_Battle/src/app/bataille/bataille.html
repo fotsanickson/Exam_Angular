@@ -1,1 +1,48 @@
-<p>bataille works!</p>
+<h1>Bataille</h1>
+
+<div class="arene">
+  <section>
+    <h2>Combattant 1 : {{ combattant1()?.nom ?? '...' }}</h2>
+    @for (k of disponibles(); track k.nom) {
+      <button routerLink="/bataille"
+              [queryParams]="{ k1: k.nom, k2: k2() }"
+              [disabled]="enCours() || k.nom === k2()">
+        {{ k.nom }}
+      </button>
+    }
+    @empty {
+      <p>Aucun Kitsune disponible.</p>
+    }
+  </section>
+
+  <section>
+    <h2>Combattant 2 : {{ combattant2()?.nom ?? '...' }}</h2>
+    @for (k of disponibles(); track k.nom) {
+      <button routerLink="/bataille"
+              [queryParams]="{ k1: k1(), k2: k.nom }"
+              [disabled]="enCours() || k.nom === k1()">
+        {{ k.nom }}
+      </button>
+    }
+    @empty {
+      <p>Aucun Kitsune disponible.</p>
+    }
+  </section>
+</div>
+
+@if (combattant1() && combattant2()) {
+  <button class="combat"
+          routerLink="/bataille"
+          [queryParams]="{ k1: k1(), k2: k2(), combat: true }"
+          [disabled]="enCours()">
+    Combat
+  </button>
+}
+
+@if (enCours()) {
+  <p>Combat en cours...</p>
+}
+
+@if (resultat()) {
+  <p class="resultat">{{ resultat() }}</p>
+}

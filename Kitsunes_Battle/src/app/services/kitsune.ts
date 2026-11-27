@@ -45,6 +45,41 @@ export class Kitsune {
     };
         this.listeKitsunes.update(liste => [...liste, nouveau]);
     }
+
+
+    combattre(a: kitsune, b: kitsune): kitsune {
+        let pvA = a.boost ? a.pv * 2 : a.pv;
+        let pvB = b.boost ? b.pv * 2 : b.pv;
+
+        let tourDeA = a.vitesse > b.vitesse || (a.vitesse === b.vitesse && Math.random() < 0.5);
+
+        while (pvA > 0 && pvB > 0) {
+            if (tourDeA) {
+            pvB -= a.force;
+            } else {
+            pvA -= b.force;
+            }
+            tourDeA = !tourDeA;
+        }
+
+        return pvA > 0 ? a : b;
+    }
+
+    finirCombat(gagnant: string, perdant: string): void {
+        this.listeKitsunes.update(liste =>
+            liste.map(k => {
+            if (k.nom === gagnant) return { ...k, boost: false, victoires: k.victoires + 1 };
+            if (k.nom === perdant) return { ...k, boost: false, enRepos: true };
+            return k;
+            })
+        );
+
+        setTimeout(() => {
+            this.listeKitsunes.update(liste =>
+            liste.map(k => k.nom === perdant ? { ...k, enRepos: false } : k)
+            );
+        }, 60000);
+    }
 }
 
 interface kitsune {
