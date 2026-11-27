@@ -82,7 +82,7 @@ export class Kitsune {
     }
 }
 
-interface kitsune {
+export interface kitsune {
   nom: string;
   description: string;
   pv: number;
